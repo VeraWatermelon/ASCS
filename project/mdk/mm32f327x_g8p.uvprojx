@@ -410,14 +410,24 @@
           <GroupName>code</GroupName>
           <Files>
             <File>
-              <FileName>beep.c</FileName>
+              <FileName>key.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\code\beep.c</FilePath>
+              <FilePath>..\code\key.c</FilePath>
             </File>
             <File>
-              <FileName>beep.h</FileName>
+              <FileName>key.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\code\beep.h</FilePath>
+              <FilePath>..\code\key.h</FilePath>
+            </File>
+            <File>
+              <FileName>tft.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\tft.c</FilePath>
+            </File>
+            <File>
+              <FileName>tft.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\tft.h</FilePath>
             </File>
           </Files>
         </Group>
