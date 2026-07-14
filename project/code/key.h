@@ -6,10 +6,10 @@
 #define KEY_COUNT 4
 
 // 按键编号
-#define KEY_1   0
-#define KEY_2   1
-#define KEY_3   2
-#define KEY_4   3
+#define KEY1   0
+#define KEY2   1
+#define KEY3   2
+#define KEY4   3
 
 // 按键引脚定义（根据你的硬件连接）
 #define KEY1_PIN   E2    // 按键1

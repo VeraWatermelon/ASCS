@@ -469,6 +469,16 @@
               <FileType>5</FileType>
               <FilePath>..\code\menu.h</FilePath>
             </File>
+            <File>
+              <FileName>imad.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\imad.c</FilePath>
+            </File>
+            <File>
+              <FileName>imad.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\imad.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

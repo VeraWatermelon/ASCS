@@ -35,13 +35,15 @@
 
 #include "zf_common_headfile.h"
 #include "zf_driver_gpio.h"
-#include "Key.h"
+#include "key.h"
 #include "tft.h"
+#include "motor.h"
 #include "menu.h"
 #include "mode1.h"//发车
 #include "mode2.h"//调参
 #include "mode3.h"//摄像头图像
-
+#include "zf_device_mt9v03x.h"  
+#include "zf_device_ips200.h"
 uint8_t S=1;
 
 
@@ -67,21 +69,39 @@ int main(void)
     debug_init();                                                               // 初始化默认 Debug UART
     
     // 2. 初始化
-    Key_Init();  //按键初始化
-    tft_init();  //屏幕初始化
+    Key_Init();  	//按键初始化
+	motor_init()	//电机初始化
+//    tft_init();  	//屏幕初始化
+	  system_delay_ms(100);
+		
 
     // 3. 配置SysTick定时器为1ms中断
     if (SysTick_Config(SYSTEM_CLOCK_120M / 1000)) 
     {
         while(1);
     }
-
-		tft180_clear();
-
    
+		 
+		
+		ips200_set_dir(IPS200_CROSSWISE);
+		ips200_init(IPS200_TYPE_SPI);
+		ips200_set_color(RGB565_BLACK, RGB565_WHITE);
+		ips200_set_font(IPS200_6X8_FONT);
+		ips200_clear();
+		
+		
+//		camera_init(MT9V03X_IMAGE_SIZE, (uint32)MT9V03X_DATA_ADD, (uint32)&mt9v03x_image[0][0]);
+		
     while(1)
     {
-       
+//			
+//			 while(mt9v03x_finish_flag == 0)
+//        mt9v03x_finish_flag = 0;
+//  // 使用摄像头原始尺寸显示（不缩放）
+//ips200_show_gray_image(0, 0, mt9v03x_image[0], 
+//                       MT9V03X_W, MT9V03X_H, 
+//                       MT9V03X_W, MT9V03X_H, 0);
+		
 			S = menu(S);
 		
 			if(S==1)
@@ -96,9 +116,9 @@ int main(void)
 			}
 			else if (S==3)
 			{
-				tft180_show_string (0,0,"mode3");
+				// tft180_show_string (0,0,"mode3");
 				S=mode3();
-			}
+//			}
 //if (Key_Check(KEY_1, KEY_SINGLE))
 //        {
 //            // KEY1 单击事件
@@ -108,7 +128,7 @@ int main(void)
 //        {
 //            // KEY1 单击事件
 //             		tft180_show_char (0,1*10,'>');
-//        }
+        }
     }
     
 }

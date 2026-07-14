@@ -26,16 +26,16 @@ static uint8_t Key_GetHardwareState(uint8_t n)
     
     switch(n)
     {
-        case KEY_1:
+        case KEY1:
             level = gpio_get_level(KEY1_PIN);
             break;
-        case KEY_2:
+        case KEY2:
             level = gpio_get_level(KEY2_PIN);
             break;
-        case KEY_3:
+        case KEY3:
             level = gpio_get_level(KEY3_PIN);
             break;
-        case KEY_4:
+        case KEY4:
             level = gpio_get_level(KEY4_PIN);
             break;
         default:

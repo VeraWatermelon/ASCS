@@ -13,7 +13,7 @@ uint8_t menu(uint8_t roll)
 	while(1)
 	{
 		tft180_show_char (0,roll*10,'>');
-		if(Key_Check(KEY_2,KEY_SINGLE))
+		if(Key_Check(KEY2,KEY_SINGLE))
 		{
 		
 			if(roll<3)
@@ -29,7 +29,7 @@ uint8_t menu(uint8_t roll)
 			tft180_show_char (0,roll*10,'>');
 			}	
 		}	
-		if(Key_Check(KEY_1,KEY_SINGLE))
+		if(Key_Check(KEY1,KEY_SINGLE))
 		{
 			if(roll>1)
 				{
@@ -44,7 +44,7 @@ uint8_t menu(uint8_t roll)
 				tft180_show_char (0,roll*10,'>');
 			}
 		}
-		if(Key_Check(KEY_4,KEY_SINGLE))
+		if(Key_Check(KEY4,KEY_SINGLE))
 		{
 			tft180_clear();
 			return roll;
