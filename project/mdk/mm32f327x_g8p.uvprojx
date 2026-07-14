@@ -429,6 +429,46 @@
               <FileType>5</FileType>
               <FilePath>..\code\tft.h</FilePath>
             </File>
+            <File>
+              <FileName>mode1.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\mode1.c</FilePath>
+            </File>
+            <File>
+              <FileName>mode1.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\mode1.h</FilePath>
+            </File>
+            <File>
+              <FileName>mode2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\mode2.c</FilePath>
+            </File>
+            <File>
+              <FileName>mode2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\mode2.h</FilePath>
+            </File>
+            <File>
+              <FileName>mode3.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\mode3.c</FilePath>
+            </File>
+            <File>
+              <FileName>mode3.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\mode3.h</FilePath>
+            </File>
+            <File>
+              <FileName>menu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\menu.c</FilePath>
+            </File>
+            <File>
+              <FileName>menu.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\menu.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

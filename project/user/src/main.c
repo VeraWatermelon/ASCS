@@ -37,6 +37,12 @@
 #include "zf_driver_gpio.h"
 #include "Key.h"
 #include "tft.h"
+#include "menu.h"
+#include "mode1.h"//发车
+#include "mode2.h"//调参
+#include "mode3.h"//摄像头图像
+
+uint8_t S=1;
 
 
 
@@ -47,6 +53,9 @@ void SysTick_Handler(void)
 {
     // 按键是否按下
     Key_ISR_Handler();  
+	
+	//处理按键状态机
+    Key_Process();	
 }
 
 
@@ -62,25 +71,45 @@ int main(void)
     tft_init();  //屏幕初始化
 
     // 3. 配置SysTick定时器为1ms中断
-    if (SysTick_Config(SYSTEM_CLOCK_120M / 1000))  // 直接使用 120M
+    if (SysTick_Config(SYSTEM_CLOCK_120M / 1000)) 
     {
         while(1);
     }
-	
+
+		tft180_clear();
+
    
-   tft180_show_string (0,0,"mode1");
-	
     while(1)
     {
-       //处理按键状态机
-        Key_Process();	
-				
-			
+       
+			S = menu(S);
+		
+			if(S==1)
+			{
+				tft180_show_string (0,0,"mode1");
+				S=mode1();
+			}
+			else if (S==2)
+			{
+				tft180_show_string (0,0,"mode2");
+				S=mode2();
+			}
+			else if (S==3)
+			{
+				tft180_show_string (0,0,"mode3");
+				S=mode3();
+			}
+//if (Key_Check(KEY_1, KEY_SINGLE))
+//        {
+//            // KEY1 单击事件
+//             		tft180_show_char (0,1*10,' ');
+//        }
+//				if (Key_Check(KEY_2, KEY_SINGLE))
+//        {
+//            // KEY1 单击事件
+//             		tft180_show_char (0,1*10,'>');
+//        }
     }
-    /*if (Key_Check(KEY_1, KEY_SINGLE))
-        {
-            // KEY1 单击事件
-             tft180_show_string (20,10,"mode2");
-        }*/
+    
 }
 // **************************** 代码区域 ****************************
