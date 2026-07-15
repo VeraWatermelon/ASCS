@@ -44,8 +44,24 @@
 #include "mode3.h"//摄像头图像
 #include "zf_device_mt9v03x.h"  
 #include "zf_device_ips200.h"
-uint8_t S=1;
+#include "imad.h"
+#include "pid.h"
+#include "stdint.h"
 
+int16_t speedori=1000;       //默认初始速度
+uint8_t S=1;                   
+PID_Inc_t t_pid_data = {        
+    .kp = 1.2f,
+    .ki = 0.0f,
+    .kd = 0.3f,
+    .Error0 = 0.0f,
+    .Error1 = 0.0f,
+    .Error2 = 0.0f,
+    .OutMax = 30.0f,
+    .OutMin = -30.0f,
+    .DeltaOut = 0.0f
+};  
+PID_Inc_t *t_pid = &t_pid_data;
 
 
 // **************************** 代码区域 ****************************
@@ -68,68 +84,95 @@ int main(void)
     clock_init(SYSTEM_CLOCK_120M);                                              // 初始化芯片时钟 工作频率为 120MHz
     debug_init();                                                               // 初始化默认 Debug UART
     
+
+
+    // if (mt9v03x_init() != 0) {
+    //     zf_log(0, "Camera init failed!");
+    //     while(1);
+    // }
+
     // 2. 初始化
     Key_Init();  	//按键初始化
-	motor_init()	//电机初始化
-//    tft_init();  	//屏幕初始化
-	  system_delay_ms(100);
-		
+	motor_init();	//电机初始化
+    tft_init();  	//屏幕初始化
+    
+	system_delay_ms(100);
 
     // 3. 配置SysTick定时器为1ms中断
     if (SysTick_Config(SYSTEM_CLOCK_120M / 1000)) 
     {
         while(1);
     }
-   
-		 
-		
-		ips200_set_dir(IPS200_CROSSWISE);
-		ips200_init(IPS200_TYPE_SPI);
-		ips200_set_color(RGB565_BLACK, RGB565_WHITE);
-		ips200_set_font(IPS200_6X8_FONT);
-		ips200_clear();
 		
 		
-//		camera_init(MT9V03X_IMAGE_SIZE, (uint32)MT9V03X_DATA_ADD, (uint32)&mt9v03x_image[0][0]);
+// 	// 生成测试图（放在 while 循环之前）
+// uint8_t test_image[MT9V03X_H][MT9V03X_W];
+// for(int i = 0; i < MT9V03X_H; i++) {
+//     for(int j = 0; j < MT9V03X_W; j++) {
+//         test_image[i][j] = (uint8_t)(i * 255 / MT9V03X_H);  // 从上到下渐变
+//     }
+// }
+
+// while(1)
+// {
+//     // 发送测试图，不管摄像头标志位
+//     camera_send_image(DEBUG_UART_INDEX, &test_image[0][0], MT9V03X_IMAGE_SIZE);
+//     system_delay_ms(50);
+// }
+
+
+
+
+
+   while(1)
+   {
+	
+    //  if (mt9v03x_finish_flag == 1)
+    //     {
+    //         mt9v03x_finish_flag = 0;  // 清除标志
+            
+    //         // 发送图像到上位机
+    //         camera_send_image(DEBUG_UART_INDEX, &mt9v03x_image[0][0], MT9V03X_IMAGE_SIZE);
+            
+    //         // 可以控制发送帧率，避免串口阻塞
+    //         system_delay_ms(50);
+    //     }
+
 		
-    while(1)
-    {
-//			
-//			 while(mt9v03x_finish_flag == 0)
-//        mt9v03x_finish_flag = 0;
-//  // 使用摄像头原始尺寸显示（不缩放）
-//ips200_show_gray_image(0, 0, mt9v03x_image[0], 
-//                       MT9V03X_W, MT9V03X_H, 
-//                       MT9V03X_W, MT9V03X_H, 0);
+ 			S = menu(S);
 		
-			S = menu(S);
-		
-			if(S==1)
-			{
-				tft180_show_string (0,0,"mode1");
-				S=mode1();
+ 			if(S==1)
+ 			{
+ 				tft180_show_string (0,0,"mode1");
+ 				S=mode1();
+ 			}
+ 			else if (S==2)
+ 			{
+ 				tft180_show_string (0,0,"mode2");
+ 				S=mode2();
+				tft180_clear();
+ 			}
+ 			else if (S==3)
+ 			{
+ 				// tft180_show_string (0,0,"mode3");
+ 				S=mode3();
 			}
-			else if (S==2)
-			{
-				tft180_show_string (0,0,"mode2");
-				S=mode2();
-			}
-			else if (S==3)
-			{
-				// tft180_show_string (0,0,"mode3");
-				S=mode3();
-//			}
-//if (Key_Check(KEY_1, KEY_SINGLE))
-//        {
-//            // KEY1 单击事件
-//             		tft180_show_char (0,1*10,' ');
+			
+			
+			
+ //if (Key_Check(KEY_1, KEY_SINGLE))
+ //        {
+ //            // KEY1 单击事件
+ //             		tft180_show_char (0,1*10,' ');
+ //        }
+ //				if (Key_Check(KEY_2, KEY_SINGLE))
+ //        {
+ //            // KEY1 单击事件
+ //             		tft180_show_char (0,1*10,'>');
 //        }
-//				if (Key_Check(KEY_2, KEY_SINGLE))
-//        {
-//            // KEY1 单击事件
-//             		tft180_show_char (0,1*10,'>');
-        }
-    }
-    
+			
+			
+   }
+   
 }
 // **************************** 代码区域 ****************************

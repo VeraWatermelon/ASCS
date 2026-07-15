@@ -3,8 +3,8 @@
 
 #include "zf_common_headfile.h"
 
-void speed_left(int8_t speed);
-void speed_right(int8_t speed);
-void motor_init()
+void speed_left(int16_t speed);
+void speed_right(int16_t speed);
+void motor_init();
 
 #endif

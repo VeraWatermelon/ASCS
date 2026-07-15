@@ -3,10 +3,10 @@
 
 #define MOTOR_DIR_LEFT  A1
 #define MOTOR_DIR_RIGHT B5
-#define MOTOR_PWM_LEFT  TIM5_PWMCH1_A0
+#define MOTOR_PWM_LEFT  TIM5_PWM_CH1_A0
 #define MOTOR_PWM_RIGHT TIM3_PWM_CH1_B4
 
-void speed_left(int8_t speed)
+void speed_left(int16_t speed)
 {
     if(speed>=0)
     {
@@ -23,7 +23,7 @@ void speed_left(int8_t speed)
     pwm_set_duty(MOTOR_PWM_LEFT,speed);
 }
 
-void speed_right(int8_t speed)
+void speed_right(int16_t speed)
 {
     if(speed>=0)
     {

@@ -404,6 +404,11 @@
               <FileType>5</FileType>
               <FilePath>..\user\inc\isr.h</FilePath>
             </File>
+            <File>
+              <FileName>global.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\user\inc\global.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -478,6 +483,26 @@
               <FileName>imad.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\code\imad.h</FilePath>
+            </File>
+            <File>
+              <FileName>motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\motor.c</FilePath>
+            </File>
+            <File>
+              <FileName>motor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\motor.h</FilePath>
+            </File>
+            <File>
+              <FileName>pid.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\pid.c</FilePath>
+            </File>
+            <File>
+              <FileName>pid.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\pid.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -830,6 +855,11 @@
               <FilePath>..\..\libraries\zf_device\zf_device_imu660ra.c</FilePath>
             </File>
             <File>
+              <FileName>zf_device_mpu6050.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\libraries\zf_device\zf_device_mpu6050.c</FilePath>
+            </File>
+            <File>
               <FileName>zf_device_imu660ra.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\libraries\zf_device\zf_device_imu660ra.h</FilePath>
@@ -873,11 +903,6 @@
               <FileName>zf_device_key.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\libraries\zf_device\zf_device_key.h</FilePath>
-            </File>
-            <File>
-              <FileName>zf_device_mpu6050.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\libraries\zf_device\zf_device_mpu6050.c</FilePath>
             </File>
             <File>
               <FileName>zf_device_mpu6050.h</FileName>
