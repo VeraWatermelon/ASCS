@@ -17,12 +17,12 @@ uint8_t right_lost[MT9V03X_H];
 
 static int16_t last_bottom_mid = MT9V03X_W / 2;//上一帧底部中线
 static uint32_t frame_counter = 0;  // 帧计数
-static uint8_t otsu_threshold = 128; // 阈值
+uint16_t otsu_threshold = 128; // 阈值
 
 
 
 //  大津法
-static uint8_t otsu_get_threshold(uint8_t *gray_ptr, uint16_t width, uint16_t height)
+static uint16_t otsu_get_threshold(uint8_t *gray_ptr, uint16_t width, uint16_t height)
 {
     #define GRAY_LEVELS 256
     uint32_t pixel_count[GRAY_LEVELS] = {0};
@@ -76,6 +76,7 @@ void otsu_binarize(uint8_t gray_img[MT9V03X_H][MT9V03X_W])
     // 计算大津法阈值,5p
     if (frame_counter % 5 == 0) {
         otsu_threshold = otsu_get_threshold((uint8_t *)gray_img, MT9V03X_W, MT9V03X_H);
+        frame_counter=0;
     }
 
     // 用当前阈值二值化
@@ -195,7 +196,7 @@ void sweep_boundary_lines(void)
     if (end_row < 0) end_row = 0;
 
     // 初始化边界和丢线标志
-    for (int row = 0; row < MT9V03X_H; row++) {
+    for (int row = 0; row < MT9V03X_H; row++) {         //有必要每次都吗
         left_edge[row] = 0;
         right_edge[row] = MT9V03X_W - 1;
         left_lost[row] = 1;
@@ -220,14 +221,14 @@ void sweep_boundary_lines(void)
                 binary_img[row][col - 1] == 0 &&
                 binary_img[row][col - 2] == 255 &&
                 row < MT9V03X_H - 1 &&
-                abs(col - left_edge[row + 1]) < 4) {
+                abs(col - left_edge[row + 1]) < 4) {        //此处可改改距离约束
                 left_edge[row] = col;
                 left_lost[row] = 0;
                 found_left = 1;
                 break;
             }
         }
-        if (!found_left) {
+        if (!found_left) {              //丢线处理，没有就以最外，同时记录丢线
             left_edge[row] = 0;
             left_lost[row] = 1;
         }
@@ -249,7 +250,7 @@ void sweep_boundary_lines(void)
                 binary_img[row][col + 1] == 0 &&
                 binary_img[row][col + 2] == 255 &&
                 row < MT9V03X_H - 1 &&
-                abs(col - right_edge[row + 1]) < 4) {
+                abs(col - right_edge[row + 1]) < 4) {           //此处可改改距离约束
                 right_edge[row] = col;
                 right_lost[row] = 0;
                 found_right = 1;
@@ -267,7 +268,7 @@ void sweep_boundary_lines(void)
 }
 
 
-//  6. 计算转向误差（指定行范围平均）
+//  6. 计算转向误差（指定行范围）
 
 float calc_turn_error(uint8_t start_row, uint8_t end_row)
 {

@@ -66,15 +66,14 @@ PID_Inc_t *t_pid = &t_pid_data;
 
 // **************************** 代码区域 ****************************
 
-// SysTick中断服务函数（每1ms调用）
-void SysTick_Handler(void)
+void pit_handler (void)
 {
     // 按键是否按下
-    Key_ISR_Handler();  
+     Key_ISR_Handler();  
 	
-	//处理按键状态机
-    Key_Process();	
-}
+	 //处理按键状态机
+     Key_Process();	
+}           
 
 
 
@@ -83,84 +82,78 @@ int main(void)
 	
     clock_init(SYSTEM_CLOCK_120M);                                              // 初始化芯片时钟 工作频率为 120MHz
     debug_init();                                                               // 初始化默认 Debug UART
-    
 
+    pit_ms_init(TIM6_PIT, 1);
+    interrupt_set_priority(TIM6_IRQn, 1);
 
-    // if (mt9v03x_init() != 0) {
-    //     zf_log(0, "Camera init failed!");
-    //     while(1);
-    // }
 
     // 2. 初始化
     Key_Init();  	//按键初始化
-	motor_init();	//电机初始化
+		motor_init();	//电机初始化
     tft_init();  	//屏幕初始化
-    
+
+     while(1)       //摄像头初始化
+    {
+        if(mt9v03x_init())
+        {
+            tft180_show_string(0, 16, "mt9v03x reinit.");
+        }
+        else
+        {
+            break;
+        }
+        system_delay_ms(1000);                                                  // 闪灯表示异常
+    }
+
+	
+	
+
 	system_delay_ms(100);
 
-    // 3. 配置SysTick定时器为1ms中断
-    if (SysTick_Config(SYSTEM_CLOCK_120M / 1000)) 
-    {
-        while(1);
-    }
-		
-		
-// 	// 生成测试图（放在 while 循环之前）
-// uint8_t test_image[MT9V03X_H][MT9V03X_W];
-// for(int i = 0; i < MT9V03X_H; i++) {
-//     for(int j = 0; j < MT9V03X_W; j++) {
-//         test_image[i][j] = (uint8_t)(i * 255 / MT9V03X_H);  // 从上到下渐变
-//     }
-// }
-
-// while(1)
-// {
-//     // 发送测试图，不管摄像头标志位
-//     camera_send_image(DEBUG_UART_INDEX, &test_image[0][0], MT9V03X_IMAGE_SIZE);
-//     system_delay_ms(50);
-// }
-
-
-
-
+    // // 3. 配置SysTick定时器为1ms中断
+    // if (SysTick_Config(SYSTEM_CLOCK_120M / 1000)) 
+    // {
+    //     while(1);
+    // }
 
    while(1)
    {
-	
-    //  if (mt9v03x_finish_flag == 1)
-    //     {
-    //         mt9v03x_finish_flag = 0;  // 清除标志
-            
-    //         // 发送图像到上位机
-    //         camera_send_image(DEBUG_UART_INDEX, &mt9v03x_image[0][0], MT9V03X_IMAGE_SIZE);
-            
-    //         // 可以控制发送帧率，避免串口阻塞
-    //         system_delay_ms(50);
-    //     }
 
 		
- 			S = menu(S);
+			S = menu(S);
 		
- 			if(S==1)
- 			{
- 				tft180_show_string (0,0,"mode1");
- 				S=mode1();
- 			}
- 			else if (S==2)
- 			{
- 				tft180_show_string (0,0,"mode2");
- 				S=mode2();
-				tft180_clear();
- 			}
- 			else if (S==3)
- 			{
- 				// tft180_show_string (0,0,"mode3");
- 				S=mode3();
+			if(S==1)
+			{
+				tft180_show_string (0,0,"mode1");
+				S=mode1();
 			}
+			else if (S==2)
+			{
+				tft180_show_string (0,0,"mode2");
+				S=mode2();
+				tft180_clear();
+			}
+			else if (S==3)
+			{
+				// tft180_show_string (0,0,"mode3");
+				S=mode3();
+				tft180_clear();
+				tft180_set_dir(TFT180_PORTAIT); 
+				tft180_init();
+			}
+					
 			
-			
-			
- //if (Key_Check(KEY_1, KEY_SINGLE))
+   }
+   
+}
+
+                                    
+
+// **************************** 代码区域 ****************************
+
+
+
+//if (Key_Check(KEY_1, KEY_SINGLE))
  //        {
  //            // KEY1 单击事件
  //             		tft180_show_char (0,1*10,' ');
@@ -170,9 +163,9 @@ int main(void)
  //            // KEY1 单击事件
  //             		tft180_show_char (0,1*10,'>');
 //        }
-			
-			
-   }
-   
-}
-// **************************** 代码区域 ****************************
+//	// SysTick中断服务函数（每1ms调用）
+//void SysTick_Handler(void)
+//{}
+	
+	
+	

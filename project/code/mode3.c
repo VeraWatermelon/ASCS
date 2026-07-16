@@ -1,28 +1,31 @@
 #include "mode3.h"
 
+#define BINARIZATION_THRESHOLD      ( otsu_threshold )              
 uint8_t mode3(void)
 {	
-//		tft180_clear();
-//	 tft180_show_gray_image(
-//        0,                          
-//        0,                          
-//        mt9v03x_image[0],           
-//        MT9V03X_W,                  
-//        MT9V03X_H,                  
-//        MT9V03X_W / 2,               
-//        MT9V03X_H / 2,             
-//        0                           
-//    );
+
+
+	tft180_set_dir(TFT180_CROSSWISE);                                           // 需要先横屏 不然显示不下
+   	tft180_init();
+    
 while(1)
 	{
 	
-//		tft180_show_gray_image(0, 0, mt9v03x_image[0], MT9V03X_W, MT9V03X_H, MT9V03X_W / 2, MT9V03X_H / 2, 0);
+			
+		if(mt9v03x_finish_flag)
+		{
+			process_image_pipeline();		//图像处理
+//			tft180_show_gray_image(0, 0, (const uint8 *)mt9v03x_image, MT9V03X_W, MT9V03X_H, 160, 120, 0);
+			tft180_show_gray_image(0, 0, (const uint8 *)mt9v03x_image, MT9V03X_W, MT9V03X_H, 160, 120, BINARIZATION_THRESHOLD);
+			mt9v03x_finish_flag = 0;
+		}
+
 		if (Key_Check(KEY3, KEY_SINGLE))
-    {
-			 return 3;
-    }
+		{
+				return 3;
+		}
 	
 	}
-	
+ 
 	return 3;
 }

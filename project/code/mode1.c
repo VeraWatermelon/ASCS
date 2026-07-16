@@ -31,6 +31,7 @@ uint8_t mode1(void)
 		{
 			process_image_pipeline();		
 			error=calc_turn_error(0,119);    //偏差计算
+
 			t_pidout=PID_Inc_Update(t_pid, 0, error) ;	//pid
 			difspeed=FloatToInt_Round(t_pidout);		//此处可做处理，暂时int四舍五入，可以之后考虑*10*2这种
 
@@ -43,7 +44,8 @@ uint8_t mode1(void)
 					
 		if (Key_Check(KEY3, KEY_SINGLE))
 		{
-				return 1;
+			run_flag=0;	
+			return 1;
 		}		
 	}
 		
