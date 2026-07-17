@@ -20,16 +20,20 @@ uint8_t mode1(void)
 
 	while(1)
 	{
+		//======================发车====================
 		if (Key_Check(KEY4, KEY_SINGLE))//发车
 		{
 			run_flag=1;	
 		}
+		//=============================================
+		
+		
 
-
+		//================图像检测+pid控制输出===========
 		
 		if(run_flag==1)
 		{
-			process_image_pipeline();		
+			process_image_pipeline();				//大津法+双最长白列	--中线
 			error=calc_turn_error(0,119);    //偏差计算
 
 			t_pidout=PID_Inc_Update(t_pid, 0, error) ;	//pid
@@ -38,9 +42,23 @@ uint8_t mode1(void)
 			speed_left(speedori-difspeed);		//输出电机
 			speed_right(speedori+difspeed);
 		}
-
-
-
+		
+		
+		//==================坡道判断===============
+		
+		if(p()==1)				//上坡加速
+		{
+			speedori+=100;
+		}
+		else if(p()==2)			//下坡减速
+		{
+			speedori-=200;
+		}
+		else if(p()==3)
+		{
+			speedori+=100;
+		}
+		//===================end=================
 					
 		if (Key_Check(KEY3, KEY_SINGLE))
 		{

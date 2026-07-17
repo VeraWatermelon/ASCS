@@ -504,6 +504,26 @@
               <FileType>5</FileType>
               <FilePath>..\code\pid.h</FilePath>
             </File>
+            <File>
+              <FileName>draw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\draw.c</FilePath>
+            </File>
+            <File>
+              <FileName>draw.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\draw.h</FilePath>
+            </File>
+            <File>
+              <FileName>imu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\imu.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\imu.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

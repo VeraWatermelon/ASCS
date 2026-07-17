@@ -49,7 +49,10 @@
 #include "stdint.h"
 
 int16_t speedori=1000;       //默认初始速度
-uint8_t S=1;                   
+uint8_t S=1;    
+uint8_t count_imu=0;  
+
+
 PID_Inc_t t_pid_data = {        
     .kp = 1.2f,
     .ki = 0.0f,
@@ -73,9 +76,14 @@ void pit_handler (void)
 	
 	 //处理按键状态机
      Key_Process();	
+     count_imu++;
+//     if(count_imu%20==0)
+//     {
+//        imu963ra_get_acc();
+//        count_imu=0;
+//     }
+	
 }           
-
-
 
 int main(void)
 {
@@ -88,9 +96,10 @@ int main(void)
 
 
     // 2. 初始化
-    Key_Init();  	//按键初始化
-		motor_init();	//电机初始化
-    tft_init();  	//屏幕初始化
+      Key_Init();  	//按键初始化
+			motor_init();	//电机初始化
+      tft_init();  	//屏幕初始化
+//    imu963ra_init()     //imu初始化
 
      while(1)       //摄像头初始化
     {
@@ -105,21 +114,13 @@ int main(void)
         system_delay_ms(1000);                                                  // 闪灯表示异常
     }
 
-	
-	
-
-	system_delay_ms(100);
-
-    // // 3. 配置SysTick定时器为1ms中断
-    // if (SysTick_Config(SYSTEM_CLOCK_120M / 1000)) 
-    // {
-    //     while(1);
-    // }
+	system_delay_ms(100); 
 
    while(1)
    {
 
-		
+
+
 			S = menu(S);
 		
 			if(S==1)
@@ -167,5 +168,9 @@ int main(void)
 //void SysTick_Handler(void)
 //{}
 	
-	
+		// 3. 配置SysTick定时器为1ms中断
+    // if (SysTick_Config(SYSTEM_CLOCK_120M / 1000)) 
+    // {
+    //     while(1);
+    // }	
 	
