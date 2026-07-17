@@ -34,9 +34,11 @@
 ********************************************************************************************************************/
 
 #include "zf_common_headfile.h"
+#include "global.h"
 #include "zf_driver_gpio.h"
 #include "key.h"
 #include "tft.h"
+#include "encoder.h"
 #include "motor.h"
 #include "menu.h"
 #include "mode1.h"//发车
@@ -48,9 +50,12 @@
 #include "pid.h"
 #include "stdint.h"
 
+#define count_imu  (100)
+#define count_enoder (50)
+
 int16_t speedori=1000;       //默认初始速度
-uint8_t S=1;    
-uint8_t count_imu=0;  
+uint8_t S=1;              
+uint8_t imucnt=0,encodercnt=0;  
 
 
 PID_Inc_t t_pid_data = {        
@@ -69,20 +74,35 @@ PID_Inc_t *t_pid = &t_pid_data;
 
 // **************************** 代码区域 ****************************
 
-void pit_handler (void)
+void pit_handler (void)//1ms
 {
+    
+     imucnt++;
+     encodercnt++;
+
+    if(imucnt%count_imu == 0)       //imu读取
+    {
+       imu963ra_get_acc();
+       imucnt=0;
+    }
+
+    if(encodercnt%count_enoder == 0)
+    {
+        encoder_data_1 = encoder_get_count(ENCODER_1);  //编码器读取
+        encoder_data_2 = encoder_get_count(ENCODER_2);
+
+        encoder_clear_count(ENCODER_1);  //编码器清空
+        encoder_clear_count(ENCODER_2);  
+        encodercnt=0;
+    }
+
+             
+
+//=====按键========//
     // 按键是否按下
      Key_ISR_Handler();  
-	
 	 //处理按键状态机
      Key_Process();	
-     count_imu++;
-//     if(count_imu%20==0)
-//     {
-//        imu963ra_get_acc();
-//        count_imu=0;
-//     }
-	
 }           
 
 int main(void)
@@ -97,10 +117,10 @@ int main(void)
 
     // 2. 初始化
       Key_Init();  	//按键初始化
-			motor_init();	//电机初始化
+      motor_init();	//电机初始化
       tft_init();  	//屏幕初始化
 //    imu963ra_init()     //imu初始化
-
+      encoder_initLSB();   // LSB编码器初始化
      while(1)       //摄像头初始化
     {
         if(mt9v03x_init())

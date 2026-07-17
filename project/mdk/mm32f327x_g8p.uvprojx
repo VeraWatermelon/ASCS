@@ -415,24 +415,14 @@
           <GroupName>code</GroupName>
           <Files>
             <File>
-              <FileName>key.c</FileName>
+              <FileName>imad.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\code\key.c</FilePath>
+              <FilePath>..\code\imad.c</FilePath>
             </File>
             <File>
-              <FileName>key.h</FileName>
+              <FileName>imad.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\code\key.h</FilePath>
-            </File>
-            <File>
-              <FileName>tft.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\code\tft.c</FilePath>
-            </File>
-            <File>
-              <FileName>tft.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\code\tft.h</FilePath>
+              <FilePath>..\code\imad.h</FilePath>
             </File>
             <File>
               <FileName>mode1.c</FileName>
@@ -445,16 +435,6 @@
               <FilePath>..\code\mode1.h</FilePath>
             </File>
             <File>
-              <FileName>mode2.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\code\mode2.c</FilePath>
-            </File>
-            <File>
-              <FileName>mode2.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\code\mode2.h</FilePath>
-            </File>
-            <File>
               <FileName>mode3.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\code\mode3.c</FilePath>
@@ -465,6 +445,36 @@
               <FilePath>..\code\mode3.h</FilePath>
             </File>
             <File>
+              <FileName>tft.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\tft.c</FilePath>
+            </File>
+            <File>
+              <FileName>tft.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\tft.h</FilePath>
+            </File>
+            <File>
+              <FileName>key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\key.c</FilePath>
+            </File>
+            <File>
+              <FileName>key.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\key.h</FilePath>
+            </File>
+            <File>
+              <FileName>mode2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\mode2.c</FilePath>
+            </File>
+            <File>
+              <FileName>mode2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\mode2.h</FilePath>
+            </File>
+            <File>
               <FileName>menu.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\code\menu.c</FilePath>
@@ -473,16 +483,6 @@
               <FileName>menu.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\code\menu.h</FilePath>
-            </File>
-            <File>
-              <FileName>imad.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\code\imad.c</FilePath>
-            </File>
-            <File>
-              <FileName>imad.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\code\imad.h</FilePath>
             </File>
             <File>
               <FileName>motor.c</FileName>
@@ -523,6 +523,16 @@
               <FileName>imu.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\code\imu.h</FilePath>
+            </File>
+            <File>
+              <FileName>encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\encoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>encoder.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\encoder.h</FilePath>
             </File>
           </Files>
         </Group>
