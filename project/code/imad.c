@@ -155,7 +155,7 @@ void find_bottom_boundary(void)
     last_bottom_mid = (left_b + right_b) / 2;
 }
 
-//  4. 在左右边界之间，统计双最长白列
+//  4. 在左右边界之间，统计双最长白列（优化版：跳列采样）
 
 void find_dual_longest_white(void)
 {
@@ -171,30 +171,31 @@ void find_dual_longest_white(void)
         right_b = MT9V03X_W - 10;
     }
 
-    // 统计白列高度（只在左右边界之间统计）
+    // ===== 优化：统计白列高度，每2列采样一次 =====
+    // 注意：white_height 只对采样的列赋值，未采样的列保持 0
     uint16_t white_height[MT9V03X_W] = {0};
 
-    for (int col = left_b; col <= right_b; col++) {
+    for (int col = left_b; col <= right_b; col += 2) {  // ← 步长从 1 改为 2
         for (int row = MT9V03X_H - 1; row >= 0; row--) {
-            if (binary_img[row][col] == 0) break;  // 遇到黑点停止
+            if (binary_img[row][col] == 0) break;
             white_height[col]++;
         }
     }
 
-    // 找左最长白列（从左边界开始往右找）
+    // ===== 找左最长白列（只遍历采样的列） =====
     int max_left = 0;
     int max_left_col = left_b;
-    for (int col = left_b; col <= right_b; col++) {
+    for (int col = left_b; col <= right_b; col += 2) {  // ← 步长为 2
         if (white_height[col] > max_left) {
             max_left = white_height[col];
             max_left_col = col;
         }
     }
 
-    // 找右最长白列（从右边界开始往左找，在左锚点右侧）
+    // ===== 找右最长白列（从右向左，只遍历采样的列，在左锚点右侧） =====
     int max_right = 0;
     int max_right_col = right_b;
-    for (int col = right_b; col > max_left_col; col--) {
+    for (int col = max_left_col; col < right_b; col += 2) {  // ← 步长为 2
         if (white_height[col] > max_right) {
             max_right = white_height[col];
             max_right_col = col;
@@ -211,7 +212,6 @@ void find_dual_longest_white(void)
     if (search_top_line > MT9V03X_H) search_top_line = MT9V03X_H;
     if (search_top_line < 1) search_top_line = 1;
 }
-
 
 //  5. 从锚点向两侧扫线（白黑黑判定）
 

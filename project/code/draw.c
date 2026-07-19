@@ -127,3 +127,101 @@ void draw_anchors(uint8_t img[MT9V03X_H][MT9V03X_W])
         }
     }
 }
+void draw_dual_longest_white_columns(uint8_t img[MT9V03X_H][MT9V03X_W])
+{
+    int bottom_row = MT9V03X_H - 1;
+    int end_row = MT9V03X_H - search_top_line;
+    if (end_row < 0) end_row = 0;
+    
+    // ============================================================
+    // 1. 绘制左最长白列（从底部到顶部截止行，灰色竖线）
+    // ============================================================
+//    if (left_anchor_col >= 0 && left_anchor_col < MT9V03X_W) 
+//			{
+//        // 从底部到截止行绘制竖线（加粗3列）
+//        for (int row = bottom_row; row >= end_row; row--) {
+//            for (int dc = -1; dc <= 1; dc++) {
+//                int c = left_anchor_col + dc;
+//                if (c >= 0 && c < MT9V03X_W) {
+//                    img[row][c] = 128;  // 灰色
+//                }
+//            }
+//        }
+//        // 底部加粗标记（5列宽）
+//        for (int dc = -2; dc <= 2; dc++) 
+//				{
+//            int c = left_anchor_col + dc;
+//            if (c >= 0 && c < MT9V03X_W) 
+//							{
+//                img[bottom_row][c] = 128;
+//            }
+//        }
+//        // 顶部加粗标记（5列宽）
+//        for (int dc = -2; dc <= 2; dc++) 
+//				{
+//            int c = left_anchor_col + dc;
+//            if (c >= 0 && c < MT9V03X_W) {
+//                img[end_row][c] = 128;
+//            }
+//        }
+				
+				
+				
+        // 在竖线旁边标注 "L" 字符（可选）
+    //     // 用 4x3 的方块表示 "L"
+    //     if (end_row + 2 < MT9V03X_H && left_anchor_col + 4 < MT9V03X_W) {
+    //         img[end_row + 1][left_anchor_col + 2] = 128;
+    //         img[end_row + 2][left_anchor_col + 2] = 128;
+    //         img[end_row + 3][left_anchor_col + 2] = 128;
+    //         img[end_row + 3][left_anchor_col + 3] = 128;
+    //         img[end_row + 3][left_anchor_col + 4] = 128;
+    //     }
+//    }
+    
+    // ============================================================
+    // 2. 绘制右最长白列（从底部到顶部截止行，灰色竖线）
+    // ============================================================
+    if (right_anchor_col >= 0 && right_anchor_col < MT9V03X_W)
+			{
+        // 从底部到截止行绘制竖线（加粗3列）
+        for (int row = bottom_row; row >= end_row; row--) 
+				{
+            for (int dc = -1; dc <= 1; dc++) {
+                int c = right_anchor_col + dc;
+                if (c >= 0 && c < MT9V03X_W) {
+                    img[row][c] = 128;  // 灰色
+                }
+            }
+        }
+        // 底部加粗标记（5列宽）
+        for (int dc = -2; dc <= 2; dc++)
+				{
+            int c = right_anchor_col + dc;
+            if (c >= 0 && c < MT9V03X_W) {
+                img[bottom_row][c] = 128;
+            }
+        }
+        // 顶部加粗标记（5列宽）
+        for (int dc = -2; dc <= 2; dc++)
+				{
+            int c = right_anchor_col + dc;
+            if (c >= 0 && c < MT9V03X_W) {
+                img[end_row][c] = 128;
+            }
+        }
+				
+				
+    //     // 在竖线旁边标注 "R" 字符（可选）
+    //     if (end_row + 2 < MT9V03X_H && right_anchor_col - 4 >= 0) {
+    //         img[end_row + 1][right_anchor_col - 2] = 128;
+    //         img[end_row + 2][right_anchor_col - 2] = 128;
+    //         img[end_row + 3][right_anchor_col - 2] = 128;
+    //         img[end_row + 3][right_anchor_col - 3] = 128;
+    //         img[end_row + 3][right_anchor_col - 4] = 128;
+    //         img[end_row + 2][right_anchor_col - 4] = 128;
+    //         img[end_row + 1][right_anchor_col - 4] = 128;
+				
+				
+				
+         }
+     }
