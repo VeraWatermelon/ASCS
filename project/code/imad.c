@@ -19,9 +19,13 @@ static int16_t last_bottom_mid = MT9V03X_W / 2;//上一帧底部中线
 static uint32_t frame_counter = 0;  // 帧计数
 uint16_t otsu_threshold = 128; // 阈值
 
+// ===== 大津法历史阈值追踪（新增） =====
+#define OTSU_SEARCH_RANGE 25    // 搜索半径，可调 15~30
+static uint8_t last_best_threshold = 128;  // 上一帧的最佳阈值
+static uint8_t is_first_frame = 1;         // 是否第一帧
 
 
-//  大津法（优化版：降采样 + 整数运算）
+//  大津法（优化版：降采样 + 整数运算 + 局部搜索）
 static uint16_t otsu_get_threshold(uint8_t *gray_ptr, uint16_t width, uint16_t height)
 {
     #define GRAY_LEVELS 256
@@ -39,12 +43,29 @@ static uint16_t otsu_get_threshold(uint8_t *gray_ptr, uint16_t width, uint16_t h
         }
     }
 
+    // ===== 优化3：确定搜索范围（历史阈值追踪） =====
+    int start_t, end_t;
+    
+    if (is_first_frame) {
+        // 第一帧：全范围搜索
+        start_t = 0;
+        end_t = GRAY_LEVELS - 1;
+        is_first_frame = 0;
+    } else {
+        // 后续帧：在上一帧阈值附近搜索
+        start_t = (last_best_threshold > OTSU_SEARCH_RANGE) ? 
+                  last_best_threshold - OTSU_SEARCH_RANGE : 0;
+        end_t = (last_best_threshold + OTSU_SEARCH_RANGE < GRAY_LEVELS) ? 
+                last_best_threshold + OTSU_SEARCH_RANGE : GRAY_LEVELS - 1;
+    }
+
     // ===== 优化2：整数运算替代浮点运算 =====
     uint64_t max_variance = 0;
-    uint8_t best_threshold = 0;
+    uint8_t best_threshold = last_best_threshold;  // 默认用上一帧的值
     uint64_t sumB = 0;
     uint32_t countB = 0;
 
+    // 只遍历 start_t ~ end_t 范围
     for (int t = 0; t < GRAY_LEVELS; t++) {
         countB += pixel_count[t];
         if (countB == 0 || countB == total_pixels) continue;
@@ -53,16 +74,20 @@ static uint16_t otsu_get_threshold(uint8_t *gray_ptr, uint16_t width, uint16_t h
         sumB += (uint64_t)pixel_count[t] * t;
         uint64_t sumF = gray_sum - sumB;
 
-        // 整数计算类间方差
-        // 公式: variance = (sumB*countF - sumF*countB)^2 / (countB * countF * total_pixels)
-        int64_t diff = (int64_t)sumB * countF - (int64_t)sumF * countB;
-        uint64_t variance = (uint64_t)(diff * diff) / ((uint64_t)countB * countF * total_pixels);
+        // 只在搜索范围内计算方差
+        if (t >= start_t && t <= end_t) {
+            int64_t diff = (int64_t)sumB * countF - (int64_t)sumF * countB;
+            uint64_t variance = (uint64_t)(diff * diff) / ((uint64_t)countB * countF * total_pixels);
 
-        if (variance > max_variance) {
-            max_variance = variance;
-            best_threshold = t;
+            if (variance > max_variance) {
+                max_variance = variance;
+                best_threshold = t;
+            }
         }
     }
+
+    // 更新历史阈值
+    last_best_threshold = best_threshold;
 
     return best_threshold;
 }
@@ -77,7 +102,7 @@ void otsu_binarize(uint8_t gray_img[MT9V03X_H][MT9V03X_W])
     // 计算大津法阈值,5p
     if (frame_counter % 5 == 0) {
         otsu_threshold = otsu_get_threshold((uint8_t *)gray_img, MT9V03X_W, MT9V03X_H);
-        frame_counter=0;
+        frame_counter = 0;
     }
 
     // 用当前阈值二值化

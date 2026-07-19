@@ -77,24 +77,24 @@ PID_Inc_t *t_pid = &t_pid_data;
 void pit_handler (void)//1ms
 {
     
-     imucnt++;
-     encodercnt++;
+//     imucnt++;
+//     encodercnt++;
 
-    if(imucnt%count_imu == 0)       //imu读取
-    {
-       imu963ra_get_acc();
-       imucnt=0;
-    }
+//    if(imucnt%count_imu == 0)       //imu读取
+//    {
+//       imu963ra_get_acc();
+//       imucnt=0;
+//    }
 
-    if(encodercnt%count_enoder == 0)
-    {
-        encoder_data_1 = encoder_get_count(ENCODER_1);  //编码器读取
-        encoder_data_2 = encoder_get_count(ENCODER_2);
+//    if(encodercnt%count_enoder == 0)
+//    {
+//        encoder_data_1 = encoder_get_count(ENCODER_1);  //编码器读取
+//        encoder_data_2 = encoder_get_count(ENCODER_2);
 
-        encoder_clear_count(ENCODER_1);  //编码器清空
-        encoder_clear_count(ENCODER_2);  
-        encodercnt=0;
-    }
+//        encoder_clear_count(ENCODER_1);  //编码器清空
+//        encoder_clear_count(ENCODER_2);  
+//        encodercnt=0;
+//    }
 
              
 
@@ -120,7 +120,7 @@ int main(void)
       motor_init();	//电机初始化
       tft_init();  	//屏幕初始化
 //    imu963ra_init()     //imu初始化
-      encoder_initLSB();   // LSB编码器初始化
+//      encoder_initLSB();   // LSB编码器初始化
      while(1)       //摄像头初始化
     {
         if(mt9v03x_init())
