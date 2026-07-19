@@ -21,26 +21,28 @@ uint16_t otsu_threshold = 128; // 阈值
 
 
 
-//  大津法
+//  大津法（优化版：降采样 + 整数运算）
 static uint16_t otsu_get_threshold(uint8_t *gray_ptr, uint16_t width, uint16_t height)
 {
     #define GRAY_LEVELS 256
     uint32_t pixel_count[GRAY_LEVELS] = {0};
-    uint32_t total_pixels = width * height;
+    uint32_t total_pixels = 0;
     uint64_t gray_sum = 0;
 
-    // 统计灰度直方图
-    for (uint16_t row = 0; row < height; row++) {
-        for (uint16_t col = 0; col < width; col++) {
+    // ===== 优化1：降采样，i+=2, j+=2，只取 1/4 像素 =====
+    for (uint16_t row = 0; row < height; row += 2) {
+        for (uint16_t col = 0; col < width; col += 2) {
             uint8_t val = gray_ptr[row * width + col];
             pixel_count[val]++;
             gray_sum += val;
+            total_pixels++;
         }
     }
 
-    float max_variance = 0;
+    // ===== 优化2：整数运算替代浮点运算 =====
+    uint64_t max_variance = 0;
     uint8_t best_threshold = 0;
-    uint32_t sumB = 0;
+    uint64_t sumB = 0;
     uint32_t countB = 0;
 
     for (int t = 0; t < GRAY_LEVELS; t++) {
@@ -48,14 +50,13 @@ static uint16_t otsu_get_threshold(uint8_t *gray_ptr, uint16_t width, uint16_t h
         if (countB == 0 || countB == total_pixels) continue;
 
         uint32_t countF = total_pixels - countB;
-        sumB += pixel_count[t] * t;
+        sumB += (uint64_t)pixel_count[t] * t;
         uint64_t sumF = gray_sum - sumB;
 
-        float meanB = (float)sumB / countB;
-        float meanF = (float)sumF / countF;
-        float meanAll = (float)gray_sum / total_pixels;
-
-        float variance = countB * countF * (meanB - meanF) * (meanB - meanF);
+        // 整数计算类间方差
+        // 公式: variance = (sumB*countF - sumF*countB)^2 / (countB * countF * total_pixels)
+        int64_t diff = (int64_t)sumB * countF - (int64_t)sumF * countB;
+        uint64_t variance = (uint64_t)(diff * diff) / ((uint64_t)countB * countF * total_pixels);
 
         if (variance > max_variance) {
             max_variance = variance;
