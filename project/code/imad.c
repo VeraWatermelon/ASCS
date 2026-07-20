@@ -210,9 +210,9 @@ void find_bottom_boundary(void)
 }
 
 // ============================================================
-// 5. 从上一行边界向内缩进扫线
+// 5. 从上一行边界向内缩进扫线（带丢线重试）
 // ============================================================
-#define SCAN_OFFSET 20
+#define SCAN_OFFSET 30
 
 void sweep_boundary_lines(void)
 {
@@ -233,7 +233,7 @@ void sweep_boundary_lines(void)
 
     // ===== 从底部向上逐行扫线 =====
     for (int row = start_row; row >= end_row; row--)
-     {
+    {
         int left_start, right_start;
         
         if (row == start_row) 
@@ -262,69 +262,139 @@ void sweep_boundary_lines(void)
             }
         }
 
-        // ===== 从 left_start 向左扫（找左边界）=====
+        // ===== 从左边界起始点向左扫 =====
         int found_left = 0;
+        
+        // 第一次尝试：从 left_start 开始找
         for (int col = left_start; col >= 2; col--) 
         {
             // 标准模式：白黑黑
             if (is_white(mt9v03x_image[row][col], th) &&
                 is_black(mt9v03x_image[row][col - 1], th) &&
                 is_black(mt9v03x_image[row][col - 2], th)) 
-                {
-                left_edge[row] = col;      // ← 这里计算出当前行的左边界
+            {
+                left_edge[row] = col;
                 left_lost[row] = 0;
                 found_left = 1;
                 break;
-                }
+            }
             // 容错模式：白黑白 + 距离约束
             if (is_white(mt9v03x_image[row][col], th) &&
                 is_black(mt9v03x_image[row][col - 1], th) &&
                 is_white(mt9v03x_image[row][col - 2], th) &&
                 row < MT9V03X_H - 1 &&
                 abs(col - left_edge[row + 1]) < 4)
-                 {
-                left_edge[row] = col;      // ← 这里计算出当前行的左边界
+            {
+                left_edge[row] = col;
                 left_lost[row] = 0;
                 found_left = 1;
                 break;
-                }
+            }
         }
+        
+        // 如果第一次没找到，用最长白列重试
         if (!found_left) 
         {
-            left_edge[row] = 0;            // ← 丢线时使用默认值
+            int retry_start = longest_white_col;
+            // 从最长白列向左找
+            for (int col = retry_start; col >= 2; col--) 
+            {
+                if (is_white(mt9v03x_image[row][col], th) &&
+                    is_black(mt9v03x_image[row][col - 1], th) &&
+                    is_black(mt9v03x_image[row][col - 2], th)) 
+                {
+                    left_edge[row] = col;
+                    left_lost[row] = 0;
+                    found_left = 1;
+                    break;
+                }
+                // 容错模式
+                if (is_white(mt9v03x_image[row][col], th) &&
+                    is_black(mt9v03x_image[row][col - 1], th) &&
+                    is_white(mt9v03x_image[row][col - 2], th) &&
+                    row < MT9V03X_H - 1 &&
+                    abs(col - left_edge[row + 1]) < 4)
+                {
+                    left_edge[row] = col;
+                    left_lost[row] = 0;
+                    found_left = 1;
+                    break;
+                }
+            }
+        }
+        
+        // 还是没找到，使用默认值
+        if (!found_left) 
+        {
+            left_edge[row] = 0;
             left_lost[row] = 1;
         }
 
-        // ===== 从 right_start 向右扫（找右边界）=====
+        // ===== 从右边界起始点向右扫 =====
         int found_right = 0;
+        
+        // 第一次尝试：从 right_start 开始找
         for (int col = right_start; col <= MT9V03X_W - 3; col++) 
         {
             // 标准模式：白黑黑
             if (is_white(mt9v03x_image[row][col], th) &&
                 is_black(mt9v03x_image[row][col + 1], th) &&
                 is_black(mt9v03x_image[row][col + 2], th)) 
-                {
-                right_edge[row] = col;     // ← 这里计算出当前行的右边界
+            {
+                right_edge[row] = col;
                 right_lost[row] = 0;
                 found_right = 1;
                 break;
-                }
+            }
             // 容错模式：白黑白 + 距离约束
             if (is_white(mt9v03x_image[row][col], th) &&
                 is_black(mt9v03x_image[row][col + 1], th) &&
                 is_white(mt9v03x_image[row][col + 2], th) &&
                 row < MT9V03X_H - 1 &&
                 abs(col - right_edge[row + 1]) < 4) 
-                {
-                right_edge[row] = col;     // ← 这里计算出当前行的右边界
+            {
+                right_edge[row] = col;
                 right_lost[row] = 0;
                 found_right = 1;
                 break;
-             }
+            }
         }
+        
+        // 如果第一次没找到，用最长白列重试
         if (!found_right) 
         {
-            right_edge[row] = MT9V03X_W - 1;  // ← 丢线时使用默认值
+            int retry_start = longest_white_col;
+            // 从最长白列向右找
+            for (int col = retry_start; col <= MT9V03X_W - 3; col++) 
+            {
+                if (is_white(mt9v03x_image[row][col], th) &&
+                    is_black(mt9v03x_image[row][col + 1], th) &&
+                    is_black(mt9v03x_image[row][col + 2], th)) 
+                {
+                    right_edge[row] = col;
+                    right_lost[row] = 0;
+                    found_right = 1;
+                    break;
+                }
+                // 容错模式
+                if (is_white(mt9v03x_image[row][col], th) &&
+                    is_black(mt9v03x_image[row][col + 1], th) &&
+                    is_white(mt9v03x_image[row][col + 2], th) &&
+                    row < MT9V03X_H - 1 &&
+                    abs(col - right_edge[row + 1]) < 4) 
+                {
+                    right_edge[row] = col;
+                    right_lost[row] = 0;
+                    found_right = 1;
+                    break;
+                }
+            }
+        }
+        
+        // 还是没找到，使用默认值
+        if (!found_right) 
+        {
+            right_edge[row] = MT9V03X_W - 1;
             right_lost[row] = 1;
         }
 
