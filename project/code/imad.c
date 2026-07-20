@@ -292,36 +292,36 @@ void sweep_boundary_lines(void)
             }
         }
         
-        // 如果第一次没找到，用最长白列重试
-        if (!found_left) 
-        {
-            int retry_start = longest_white_col;
-            // 从最长白列向左找
-            for (int col = retry_start; col >= 2; col--) 
-            {
-                if (is_white(mt9v03x_image[row][col], th) &&
-                    is_black(mt9v03x_image[row][col - 1], th) &&
-                    is_black(mt9v03x_image[row][col - 2], th)) 
-                {
-                    left_edge[row] = col;
-                    left_lost[row] = 0;
-                    found_left = 1;
-                    break;
-                }
-                // 容错模式
-                if (is_white(mt9v03x_image[row][col], th) &&
-                    is_black(mt9v03x_image[row][col - 1], th) &&
-                    is_white(mt9v03x_image[row][col - 2], th) &&
-                    row < MT9V03X_H - 1 &&
-                    abs(col - left_edge[row + 1]) < 4)
-                {
-                    left_edge[row] = col;
-                    left_lost[row] = 0;
-                    found_left = 1;
-                    break;
-                }
-            }
-        }
+//        // 如果第一次没找到，用最长白列重试
+//        if (!found_left) 
+//        {
+//            int retry_start = longest_white_col;
+//            // 从最长白列向左找
+//            for (int col = retry_start; col >= 2; col--) 
+//            {
+//                if (is_white(mt9v03x_image[row][col], th) &&
+//                    is_black(mt9v03x_image[row][col - 1], th) &&
+//                    is_black(mt9v03x_image[row][col - 2], th)) 
+//                {
+//                    left_edge[row] = col;
+//                    left_lost[row] = 0;
+//                    found_left = 1;
+//                    break;
+//                }
+//                // 容错模式
+//                if (is_white(mt9v03x_image[row][col], th) &&
+//                    is_black(mt9v03x_image[row][col - 1], th) &&
+//                    is_white(mt9v03x_image[row][col - 2], th) &&
+//                    row < MT9V03X_H - 1 &&
+//                    abs(col - left_edge[row + 1]) < 4)
+//                {
+//                    left_edge[row] = col;
+//                    left_lost[row] = 0;
+//                    found_left = 1;
+//                    break;
+//                }
+//            }
+//        }
         
         // 还是没找到，使用默认值
         if (!found_left) 
@@ -360,36 +360,36 @@ void sweep_boundary_lines(void)
             }
         }
         
-        // 如果第一次没找到，用最长白列重试
-        if (!found_right) 
-        {
-            int retry_start = longest_white_col;
-            // 从最长白列向右找
-            for (int col = retry_start; col <= MT9V03X_W - 3; col++) 
-            {
-                if (is_white(mt9v03x_image[row][col], th) &&
-                    is_black(mt9v03x_image[row][col + 1], th) &&
-                    is_black(mt9v03x_image[row][col + 2], th)) 
-                {
-                    right_edge[row] = col;
-                    right_lost[row] = 0;
-                    found_right = 1;
-                    break;
-                }
-                // 容错模式
-                if (is_white(mt9v03x_image[row][col], th) &&
-                    is_black(mt9v03x_image[row][col + 1], th) &&
-                    is_white(mt9v03x_image[row][col + 2], th) &&
-                    row < MT9V03X_H - 1 &&
-                    abs(col - right_edge[row + 1]) < 4) 
-                {
-                    right_edge[row] = col;
-                    right_lost[row] = 0;
-                    found_right = 1;
-                    break;
-                }
-            }
-        }
+//        // 如果第一次没找到，用最长白列重试
+//        if (!found_right) 
+//        {
+//            int retry_start = longest_white_col;
+//            // 从最长白列向右找
+//            for (int col = retry_start; col <= MT9V03X_W - 3; col++) 
+//            {
+//                if (is_white(mt9v03x_image[row][col], th) &&
+//                    is_black(mt9v03x_image[row][col + 1], th) &&
+//                    is_black(mt9v03x_image[row][col + 2], th)) 
+//                {
+//                    right_edge[row] = col;
+//                    right_lost[row] = 0;
+//                    found_right = 1;
+//                    break;
+//                }
+//                // 容错模式
+//                if (is_white(mt9v03x_image[row][col], th) &&
+//                    is_black(mt9v03x_image[row][col + 1], th) &&
+//                    is_white(mt9v03x_image[row][col + 2], th) &&
+//                    row < MT9V03X_H - 1 &&
+//                    abs(col - right_edge[row + 1]) < 4) 
+//                {
+//                    right_edge[row] = col;
+//                    right_lost[row] = 0;
+//                    found_right = 1;
+//                    break;
+//                }
+//            }
+//        }
         
         // 还是没找到，使用默认值
         if (!found_right) 
