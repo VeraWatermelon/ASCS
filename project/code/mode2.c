@@ -8,9 +8,14 @@ uint8_t mode2(void)
 	tft180_show_string(20,20,"kp:");
 	tft180_show_string(20,30,"ki:");
 	tft180_show_string(20,40,"kd:");
+	tft180_show_string(20,50,"tm:");
+	tft180_show_string(20,60,"td:");
 	tft180_show_float(50,20,t_pid->kp,2,3);
 	tft180_show_float(50,30,t_pid->ki,2,3);
 	tft180_show_float(50,40,t_pid->kd,2,3);	
+	// tft180_show_int(50,50,,1);
+	// tft180_show_int(50,60,,3);
+
 
 	while(1)
 	{
@@ -18,7 +23,7 @@ uint8_t mode2(void)
 		if(Key_Check(KEY2,KEY_SINGLE))
 		{
 		
-			if(roll<4)
+			if(roll<6)
 			{
 				tft180_show_char (10,roll*10,' ');
 				roll++;
@@ -42,7 +47,7 @@ uint8_t mode2(void)
 			else
 			{
 				tft180_show_char (10,roll*10,' ');
-				roll=4;
+				roll=6;
 				tft180_show_char (10,roll*10,'>');
 			}
 		}
@@ -67,6 +72,14 @@ uint8_t mode2(void)
 								t_pid->kd+=l;
 								tft180_show_float(50,40,t_pid->kd,2,3);	
 								break;
+							case 5:
+								//标志位改变
+								//tft180_show_int(50,50,,1);//标志位显示
+								break;
+							case 6:
+							// tft180_show_int(50,60,,3);
+							//阈值+1
+							break;
 							default:  
 							break;
 						}
@@ -88,6 +101,10 @@ uint8_t mode2(void)
 							case 4:
 								t_pid->kd-=l;
 								tft180_show_float(50,40,t_pid->kd,2,3);	
+								break;
+							case 6:
+								//阈值-1
+								// tft180_show_int(50,60,,3);
 								break;
 							default:  
 							break;
