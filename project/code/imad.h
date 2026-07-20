@@ -22,7 +22,8 @@ extern uint8_t right_lost[MT9V03X_H];
 void process_image_pipeline(void);
 void otsu_binarize(uint8_t gray_img[MT9V03X_H][MT9V03X_W]);
 void find_bottom_boundary(void);
-void find_dual_longest_white(void);
+//void find_dual_longest_white(void);
+void find_single_longest_white(void);
 void sweep_boundary_lines(void);
 float calc_turn_error(uint8_t start_row, uint8_t end_row);
 
