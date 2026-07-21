@@ -10,13 +10,15 @@ uint8_t menu(uint8_t roll)
 	tft180_show_string (10,10,"mode1");
 	tft180_show_string (10,20,"mode2");
 	tft180_show_string (10,30,"mode3");
+	tft180_show_string (10,40,"mode4");
+	tft180_show_string (10,50,"mode5");
 	while(1)
 	{
 		tft180_show_char (0,roll*10,'>');
 		if(Key_Check(KEY2,KEY_SINGLE))
 		{
 		
-			if(roll<3)
+			if(roll<5)
 			{
 				tft180_show_char (0,roll*10,' ');
 				roll++;
@@ -40,7 +42,7 @@ uint8_t menu(uint8_t roll)
 			else
 			{
 				tft180_show_char (0,roll*10,' ');
-				roll=3;
+				roll=5;
 				tft180_show_char (0,roll*10,'>');
 			}
 		}

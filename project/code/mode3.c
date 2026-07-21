@@ -55,10 +55,10 @@ while(1)
 		
 		if (Key_Check(KEY3, KEY_SINGLE))
 		{
-				return 3;
+				return 5;
 		}
 	
 	}
  
-	return 3;
+	return 5;
 }

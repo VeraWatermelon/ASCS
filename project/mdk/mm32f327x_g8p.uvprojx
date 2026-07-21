@@ -534,6 +534,26 @@
               <FileType>5</FileType>
               <FilePath>..\code\encoder.h</FilePath>
             </File>
+            <File>
+              <FileName>mode4.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\mode4.c</FilePath>
+            </File>
+            <File>
+              <FileName>mode4.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\mode4.h</FilePath>
+            </File>
+            <File>
+              <FileName>setting.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\code\setting.c</FilePath>
+            </File>
+            <File>
+              <FileName>setting.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\code\setting.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

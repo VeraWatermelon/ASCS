@@ -13,6 +13,7 @@ extern int16_t mid_line[MT9V03X_H];
 
 // 状态信息
 extern uint8_t search_top_line;          // 搜索截止行（从底部往上）
+extern uint8_t threshold_flag;
 extern int16_t left_anchor_col;          // 左锚点列号
 extern int16_t right_anchor_col;         // 右锚点列号
 extern uint8_t left_lost[MT9V03X_H];
@@ -21,6 +22,7 @@ extern uint8_t right_lost[MT9V03X_H];
 // 函数声明
 void process_image_pipeline(void);
 void otsu_binarize(uint8_t gray_img[MT9V03X_H][MT9V03X_W]);
+void generate_binary_image(void);
 void find_bottom_boundary(void);
 void find_dual_longest_white(void);
 void sweep_boundary_lines(void);

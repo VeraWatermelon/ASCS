@@ -1,15 +1,14 @@
 #include "mode2.h"
-float l=0.20000; //步长
+
 
 uint8_t mode2(void)
 {
+	float l=0.20000; //步长
 	uint8_t roll=2;
 	tft180_show_string(10,10,"t_pid");
 	tft180_show_string(20,20,"kp:");
 	tft180_show_string(20,30,"ki:");
 	tft180_show_string(20,40,"kd:");
-	tft180_show_string(20,50,"tm:");
-	tft180_show_string(20,60,"td:");
 	tft180_show_float(50,20,t_pid->kp,2,3);
 	tft180_show_float(50,30,t_pid->ki,2,3);
 	tft180_show_float(50,40,t_pid->kd,2,3);	
@@ -119,10 +118,10 @@ uint8_t mode2(void)
 
 		if (Key_Check(KEY3, KEY_SINGLE))
 		{
-			return 2;
+			return 3;
 		}
 		
 	}
 		
-	return 2;
+	return 3;
 }

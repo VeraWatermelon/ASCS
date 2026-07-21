@@ -2,9 +2,11 @@
 
 
 #define MOTOR_DIR_LEFT  A1
-#define MOTOR_DIR_RIGHT C0
+//#define MOTOR_DIR_RIGHT C0
+#define MOTOR_DIR_RIGHT B5
 #define MOTOR_PWM_LEFT  TIM5_PWM_CH1_A0
-#define MOTOR_PWM_RIGHT TIM3_PWM_CH3_B0
+//#define MOTOR_PWM_RIGHT TIM3_PWM_CH3_B0
+#define MOTOR_PWM_RIGHT TIM3_PWM_CH1_B4
 #define MAXSPEED (8000)					//限幅&&死区
 #define MINSPEED (80)
 
@@ -53,8 +55,8 @@ void speed_right(int16_t speed)
 
 void motor_init()
 {
-    pwm_init(MOTOR_PWM_LEFT, 17000, 0);
-    pwm_init(MOTOR_PWM_RIGHT, 17000, 0);
+    pwm_init(MOTOR_PWM_LEFT, 17000, 1);
+    pwm_init(MOTOR_PWM_RIGHT, 17000, 1);
     gpio_init(MOTOR_DIR_LEFT, GPO, GPIO_HIGH, GPO_PUSH_PULL);
     gpio_init(MOTOR_DIR_RIGHT, GPO, GPIO_HIGH, GPO_PUSH_PULL);
 

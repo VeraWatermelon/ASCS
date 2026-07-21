@@ -42,35 +42,65 @@
 #include "motor.h"
 #include "menu.h"
 #include "mode1.h"//发车
+#include "setting.h"
 #include "mode2.h"//调参
-#include "mode3.h"//摄像头图像
+#include "mode3.h"//摄像头图像-灰度
+#include "mode4.h"//摄像头图像-二值化
 #include "zf_device_mt9v03x.h"  
 #include "zf_device_ips200.h"
 #include "imad.h"
 #include "pid.h"
 #include "stdint.h"
 
+
 #define count_imu  (100)
 #define count_enoder (50)
 
-int16_t speedori=1000;       //默认初始速度
+int16_t speedori=800;       //默认初始速度
 uint8_t S=1;              
 uint8_t imucnt=0,encodercnt=0;  
+float speed_left_pidout=0,speed_right_pidout=0;
+int16_t speed_left_target=0,speed_right_target=0;
 
 
 PID_Inc_t t_pid_data = {        
     .kp = 1.2f,
     .ki = 0.0f,
-    .kd = 0.3f,
+    .kd = 0.0f,
     .Error0 = 0.0f,
     .Error1 = 0.0f,
     .Error2 = 0.0f,
-    .OutMax = 30.0f,
-    .OutMin = -30.0f,
+    .OutMax = 1000.0f,
+    .OutMin = -1000.0f,
     .DeltaOut = 0.0f
 };  
 PID_Inc_t *t_pid = &t_pid_data;
+PID_Inc_t speed_left_pid_data = {        
+    .kp = 1.2f,
+    .ki = 0.0f,
+    .kd = 0.0f,
+    .Error0 = 0.0f,
+    .Error1 = 0.0f,
+    .Error2 = 0.0f,
+    .OutMax = 1000.0f,
+    .OutMin = -1000.0f,
+    .DeltaOut = 0.0f
+};  
+PID_Inc_t *speed_left_pid = &speed_left_pid_data;
 
+
+PID_Inc_t speed_right_pid_data = {        
+    .kp = 1.2f,
+    .ki = 0.0f,
+    .kd = 0.0f,
+    .Error0 = 0.0f,
+    .Error1 = 0.0f,
+    .Error2 = 0.0f,
+    .OutMax = 1000.0f,
+    .OutMin = -1000.0f,
+    .DeltaOut = 0.0f
+};  
+PID_Inc_t *speed_right_pid = &speed_right_pid_data;
 
 // **************************** 代码区域 ****************************
 
@@ -95,6 +125,8 @@ void pit_handler (void)//1ms
         encoder_clear_count(ENCODER_2);  
         encodercnt=0;
     }
+	speed_left_pidout=PID_Inc_Update(speed_left_pid, speed_left_target, encoder_data_1);
+	speed_right_pidout=PID_Inc_Update(speed_right_pid, speed_right_target, encoder_data_2);
 
              
 
@@ -117,10 +149,10 @@ int main(void)
 
     // 2. 初始化
       Key_Init();  	//按键初始化
-      motor_init();	//电机初始化
+//      motor_init();	//电机初始化
       tft_init();  	//屏幕初始化
 //    imu963ra_init()     //imu初始化
-    //   encoder_initLSB();   // LSB编码器初始化
+//   encoder_initLSB();   // LSB编码器初始化
      while(1)       //摄像头初始化
     {
         if(mt9v03x_init())
@@ -135,12 +167,19 @@ int main(void)
     }
 
 	system_delay_ms(100); 
+		speed_left(800);
+		speed_right(800);
 
-   while(1)
-   {
-
-
-
+  while(1)
+  {
+//======菜单设计===
+/*
+		 1.发车
+		 2.set
+		 3.pid
+		 4.二值化图像
+		 5.灰度图	 
+*/
 			S = menu(S);
 		
 			if(S==1)
@@ -150,13 +189,30 @@ int main(void)
 			}
 			else if (S==2)
 			{
+				S=set();
 				tft180_show_string (0,0,"mode2");
+			}
+			
+			else if (S==3)
+			{
+				tft180_show_string (0,0,"mode3");
 				S=mode2();
 				tft180_clear();
 			}
-			else if (S==3)
+			
+			else if (S==4)
 			{
-				// tft180_show_string (0,0,"mode3");
+				// tft180_show_string (0,0,"mode4");
+				S=mode4();
+				tft180_clear();
+				tft180_set_dir(TFT180_PORTAIT); 
+				tft180_init();
+				
+			}
+			
+			else if (S==5)
+			{
+				// tft180_show_string (0,0,"mode5");
 				S=mode3();
 				tft180_clear();
 				tft180_set_dir(TFT180_PORTAIT); 
@@ -164,7 +220,7 @@ int main(void)
 			}
 					
 			
-   }
+  }
    
 }
 
