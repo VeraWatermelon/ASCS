@@ -33,8 +33,8 @@ uint8_t mode1(void)
 		
 		if(run_flag==1)
 		{
-			process_image_pipeline();				//大津法+双最长白列	--中线
-			error=calc_turn_error(0,119);    //偏差计算
+			process_image_pipeline();				//大津法+最长白列	--中线
+			error=calc_turn_error(0,95);    //偏差计算
 
 			t_pidout=PID_Inc_Update(t_pid, 0, error) ;	//pid
 			difspeed=FloatToInt_Round(t_pidout);		//此处可做处理，暂时int四舍五入，可以之后考虑*10*2这种
@@ -44,21 +44,21 @@ uint8_t mode1(void)
 		}
 		
 		
-		//==================坡道判断===============
+		// //==================坡道判断===============
 		
-		if(p()==1)				//上坡加速
-		{
-			speedori+=100;
-		}
-		else if(p()==2)			//下坡减速
-		{
-			speedori-=200;
-		}
-		else if(p()==3)
-		{
-			speedori+=100;
-		}
-		//===================end=================
+		// if(p()==1)				//上坡加速
+		// {
+		// 	speedori+=100;
+		// }
+		// else if(p()==2)			//下坡减速
+		// {
+		// 	speedori-=200;
+		// }
+		// else if(p()==3)
+		// {
+		// 	speedori+=100;
+		// }
+		// //===================end=================
 					
 		if (Key_Check(KEY3, KEY_SINGLE))
 		{

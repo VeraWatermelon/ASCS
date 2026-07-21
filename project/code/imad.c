@@ -438,8 +438,8 @@ float calc_turn_error(uint8_t start_row, uint8_t end_row)
         float weight;
         switch (segment_index) {
             case 0:  weight = 0.8f;  break;
-            case 1:  weight = 1.5f;  break;
-            case 2:  weight = 1.0f;  break;
+            case 1:  weight = 1.2f;  break;
+            case 2:  weight = 1.5f;  break;
             case 3:  weight = 0.6f;  break;
             case 4:  weight = 0.3f;  break;
             default: weight = 1.0f;  break;

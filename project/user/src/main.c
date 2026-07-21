@@ -120,7 +120,7 @@ int main(void)
       motor_init();	//电机初始化
       tft_init();  	//屏幕初始化
 //    imu963ra_init()     //imu初始化
-      encoder_initLSB();   // LSB编码器初始化
+    //   encoder_initLSB();   // LSB编码器初始化
      while(1)       //摄像头初始化
     {
         if(mt9v03x_init())
